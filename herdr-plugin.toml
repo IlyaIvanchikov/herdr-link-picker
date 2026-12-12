@@ -1,0 +1,22 @@
+id = "herdr-link-picker"
+name = "Link Picker"
+version = "1.0.0"
+min_herdr_version = "0.9.2"
+description = "Popup listing the links on screen, including URLs a TUI such as Claude Code wrapped across lines; pick a row to open or copy one."
+platforms = ["linux", "macos"]
+
+[[build]]
+command = ["bash", "install.sh"]
+
+[[actions]]
+id = "hints"
+title = "pick a link in the focused pane"
+contexts = ["pane"]
+command = ["./picker", "--open"]
+
+# A title is required, and Herdr draws it on the pane border.
+[[panes]]
+id = "picker"
+title = "links"
+placement = "popup"
+command = ["./picker"]
